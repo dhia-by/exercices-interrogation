@@ -1,0 +1,603 @@
+/* Home Page Styles - Ludique et Engageant */
+/* Design Philosophy: Vibrant colors, playful animations, engaging interactions */
+
+.home-container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 100%);
+}
+
+/* ============= HERO SECTION ============= */
+.hero-section {
+  background: linear-gradient(135deg, #FF8C42 0%, #FF6B9D 50%, #9B59B6 100%);
+  padding: 3rem 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,0 600,50 T1200,50 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+  background-repeat: repeat-x;
+  opacity: 0.5;
+  animation: wave 15s linear infinite;
+}
+
+@keyframes wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(1200px); }
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text {
+  color: white;
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.hero-text h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+.hero-author {
+  font-size: 1.1rem;
+  font-weight: 600;
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-image {
+  animation: slideInRight 0.8s ease-out;
+  perspective: 1000px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.2));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+}
+
+/* ============= PROGRESS SECTION ============= */
+.progress-section {
+  padding: 3rem 1rem;
+  background: white;
+  border-bottom: 2px solid #E0E0E0;
+}
+
+.progress-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 3fr 100px;
+  gap: 2rem;
+  align-items: center;
+}
+
+.progress-info h2 {
+  font-size: 1.5rem;
+  color: #1A1A1A;
+  margin-bottom: 0.5rem;
+}
+
+.progress-info p {
+  color: #666666;
+  font-size: 0.95rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: #F0F0F0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF8C42 0%, #2ECC71 100%);
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 10px;
+}
+
+.progress-percentage {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #FF8C42;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .progress-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .progress-percentage {
+    text-align: left;
+  }
+}
+
+/* ============= EXERCISES SECTION ============= */
+.exercises-section {
+  padding: 3rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.exercises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.exercise-card {
+  background: white;
+  border-radius: 1rem;
+  border: 2px solid #E0E0E0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  animation: cardAppear 0.6s ease-out;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.exercise-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-color: #FF8C42;
+}
+
+.exercise-card.completed {
+  border-color: #2ECC71;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F0FFF4 100%);
+}
+
+.exercise-header {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.exercise-header:hover {
+  background: #F8F9FA;
+}
+
+.exercise-header-left {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+  align-items: flex-start;
+}
+
+.exercise-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  flex-shrink: 0;
+  animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.exercise-info h3 {
+  font-size: 0.9rem;
+  color: #FF8C42;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.exercise-title {
+  font-size: 1.2rem;
+  color: #1A1A1A;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.exercise-description {
+  font-size: 0.9rem;
+  color: #666666;
+  line-height: 1.4;
+}
+
+.exercise-header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.completed-badge {
+  animation: badgePulse 0.6s ease-out;
+}
+
+@keyframes badgePulse {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.chevron {
+  transition: transform 0.3s ease;
+  color: #9B59B6;
+}
+
+.chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* ============= EXERCISE BODY ============= */
+.exercise-body {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 2px solid #F0F0F0;
+  animation: expandDown 0.4s ease-out;
+}
+
+@keyframes expandDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 1000px;
+  }
+}
+
+.exercise-content {
+  margin-bottom: 1.5rem;
+}
+
+.exercise-instruction {
+  color: #1A1A1A;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.exercise-instruction strong {
+  color: #FF8C42;
+  font-weight: 600;
+}
+
+.exercise-example {
+  background: linear-gradient(135deg, #FFF8F0 0%, #F0F8FF 100%);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border-left: 4px solid #FF8C42;
+  margin-top: 1rem;
+}
+
+.exercise-example p {
+  color: #1A1A1A;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.exercise-example ul {
+  list-style: none;
+  padding: 0;
+}
+
+.exercise-example li {
+  color: #333333;
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem;
+  position: relative;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.exercise-example li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #2ECC71;
+  font-weight: bold;
+}
+
+.exercise-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: #FAFAFA;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.table-row.header {
+  background: linear-gradient(135deg, #FF8C42 0%, #9B59B6 100%);
+  color: white;
+  font-weight: 700;
+}
+
+.table-cell {
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #1A1A1A;
+}
+
+.table-row.header .table-cell {
+  color: white;
+  font-weight: 600;
+}
+
+.table-row:hover {
+  background: #F0F0F0;
+}
+
+/* ============= COMPLETE BUTTON ============= */
+.complete-button {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #FF8C42 0%, #FF6B9D 100%);
+  color: white;
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(255, 140, 66, 0.3);
+}
+
+.complete-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 140, 66, 0.4);
+}
+
+.complete-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.complete-button:disabled {
+  background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+  cursor: default;
+  box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+/* ============= ACHIEVEMENTS SECTION ============= */
+.achievements-section {
+  padding: 3rem 1rem;
+  background: linear-gradient(135deg, #F0FFF4 0%, #F0F8FF 100%);
+  border-top: 2px solid #E0E0E0;
+}
+
+.achievements-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.achievements-container h2 {
+  font-size: 2rem;
+  color: #1A1A1A;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.badges-display {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  text-align: center;
+  animation: badgeAppear 0.6s ease-out;
+}
+
+@keyframes badgeAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.badge img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  transition: transform 0.3s ease;
+}
+
+.badge:hover img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.badge p {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #FF8C42;
+}
+
+/* ============= FOOTER ============= */
+.footer {
+  background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
+  border-top: 3px solid #FF8C42;
+}
+
+.footer p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.footer-tagline {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #FF8C42;
+  margin-top: 1rem;
+}
+
+/* ============= RESPONSIVE DESIGN ============= */
+@media (max-width: 768px) {
+  .exercises-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-header-left {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .exercise-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .exercise-title {
+    font-size: 1rem;
+  }
+
+  .badges-display {
+    gap: 1rem;
+  }
+
+  .badge img {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .exercise-card {
+    border-radius: 0.75rem;
+  }
+
+  .exercise-header {
+    padding: 1rem;
+  }
+
+  .exercise-body {
+    padding: 0 1rem 1rem;
+  }
+
+  .complete-button {
+    flex-direction: column;
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+}
